@@ -16,24 +16,19 @@ def calculate():
         thickness  = float(data['thickness'])
         saturation = float(data['saturation'])
 
-        if not (0 < porosity <= 1):
-            return jsonify({'error': 'Porosity must be between 0 and 1'}), 400
-        if not (0 < saturation <= 1):
-            return jsonify({'error': 'Oil saturation must be between 0 and 1'}), 400
-
         oil = porosity * area * thickness * saturation
 
         if oil < 1000:
-            classification = "⚠️ Low Potential — small or tight reservoir. May require enhanced recovery."
+            classification = "Low Potential — small or tight reservoir. May require enhanced recovery."
             level = "low"
         elif oil < 5000:
-            classification = "📊 Moderate Potential — commercially viable with standard techniques."
+            classification = "Moderate Potential — commercially viable with standard techniques."
             level = "moderate"
         elif oil < 20000:
-            classification = "✅ High Potential — large reservoir. Strong development candidate."
+            classification = "High Potential — large reservoir. Strong development candidate."
             level = "high"
         else:
-            classification = "🏆 Giant Field — world-class reservoir. Multi-billion barrel potential."
+            classification = "Giant Field — world-class reservoir. Multi-billion barrel potential."
             level = "giant"
 
         pore_vol = round(porosity * area * thickness, 2)
