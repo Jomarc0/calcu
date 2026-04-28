@@ -14,25 +14,24 @@
   <!-- SIDEBAR -->
   <div class="sidebar" id="sidebar">
     <div class="sidebar-header">
-      <div class="sidebar-logo">🛢️ PetroToolkit</div>
-      <p>Engineering Suite v2.0</p>
+      <div class="sidebar-logo">PetroToolkit</div>
     </div>
 
     <nav class="sidebar-nav">
       <a class="nav-item active" id="nav-home" href="#" onclick="show('home'); return false;">
-        <span class="nav-icon">🏠</span> Dashboard
+        <span class="nav-icon"></span> Dashboard
       </a>
       <a class="nav-item" id="nav-calc" href="#" onclick="show('calc'); return false;">
-        <span class="nav-icon">🧮</span> Reservoir Calc
+        <span class="nav-icon"></span> Reservoir Calc
       </a>
       <a class="nav-item" id="nav-learn" href="#" onclick="show('learn'); return false;">
-        <span class="nav-icon">📘</span> Concepts
+        <span class="nav-icon"></span> Concepts
       </a>
     </nav>
 
     <div class="sidebar-footer">
       <div class="sidebar-version">PETROLEUM ENGINEERING TOOLKIT</div>
-      <button class="close-btn" onclick="closeSidebar()">❌ &nbsp;Close Menu</button>
+      <button class="close-btn" onclick="closeSidebar()">&nbsp;Close</button>
     </div>
   </div>
 
@@ -54,21 +53,19 @@
         <p class="hero-sub">Estimate original oil in place using the volumetric method.<br>Input porosity, area, thickness and saturation to get started.</p>
 
         <div class="hero-actions">
-          <button class="btn-primary" onclick="show('calc')">Start Calculator 🧮</button>
-          <button class="btn-outline" onclick="show('learn')">Learn Concepts 📘</button>
+          <button class="btn-primary" onclick="show('calc')">Start Calculator</button>
+          <button class="btn-outline" onclick="show('learn')">Learn Concepts</button>
         </div>
       </div>
 
       <!-- feature cards -->
       <div class="feature-grid">
         <div class="feature-card" onclick="show('calc')">
-          <div class="feature-icon">🧮</div>
           <div class="feature-title">Reservoir Calculator</div>
           <p class="feature-desc">Enter porosity, area, thickness and oil saturation to estimate oil-in-place volume instantly.</p>
           <span class="feature-link">Open Calculator →</span>
         </div>
         <div class="feature-card" onclick="show('learn')">
-          <div class="feature-icon">📘</div>
           <div class="feature-title">Key Concepts</div>
           <p class="feature-desc">Understand what each parameter means, typical ranges, and how it affects reservoir performance.</p>
           <span class="feature-link">View Concepts →</span>
@@ -82,11 +79,11 @@
       </div>
     </div>
 
-    <!-- ── CALCULATOR ── -->
+    <!-- CALCULATOR -->
     <div id="calc" class="section">
       <div class="card">
         <div class="card-header">
-          <h2>🧮 Reservoir Calculator</h2>
+          <h2>Reservoir Calculator</h2>
           <p>OOIP = ϕ × A × h × Sₒ</p>
         </div>
 
@@ -124,8 +121,8 @@
         </div>
 
         <div class="btn-row">
-          <button class="btn-primary full" onclick="calculate()">⛽ &nbsp;Calculate Oil In Place</button>
-          <button class="btn-clear" onclick="clearInputs()">Clear ❌</button>
+          <button class="btn-primary full" onclick="calculate()">&nbsp;Calculate Oil In Place</button>
+          <button class="btn-clear" onclick="clearInputs()">Clear</button>
         </div>
 
         <!-- result -->
@@ -156,89 +153,186 @@
       </div>
     </div>
 
-    <!-- ── CONCEPTS ── -->
+    
+   <!-- CONCEPTS -->
     <div id="learn" class="section">
-      <div class="card wide">
-        <div class="card-header">
-          <h2>📘 Key Petroleum Concepts</h2>
-          <p>Understanding the four parameters of the volumetric method</p>
+      <div class="concept-wrapper">
+ 
+        <!-- PAGE HEADING -->
+        <div class="concepts-heading">
+          <span class="concepts-key">KEY </span><span class="concepts-word">CONCEPTS</span>
         </div>
-
-        <div class="concept-list">
-          <div class="concept-card">
-            <div class="concept-icon">🪨</div>
-            <div class="concept-body">
-              <div class="concept-name">Porosity (ϕ)</div>
-              <span class="concept-badge cyan">Dimensionless · 0 to 1</span>
-              <p class="concept-desc">The fraction of total rock volume made up of void spaces (pores) where fluids can be stored. Higher porosity = more storage capacity. Sandstone typically has 15–35%; shale is only 1–5%.</p>
-              <div class="concept-formula">ϕ = V_pore / V_total</div>
-              <div class="concept-range">
-                <span>Shale: 1–5%</span>
-                <span>Limestone: 5–20%</span>
-                <span>Sandstone: 15–35%</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="concept-card">
-            <div class="concept-icon">📏</div>
-            <div class="concept-body">
-              <div class="concept-name">Area (A)</div>
-              <span class="concept-badge blue">Acres or m²</span>
-              <p class="concept-desc">The lateral surface area of the reservoir as seen from above — essentially the footprint of the oil-bearing rock layer. Determined by seismic surveys and well log correlations across the field.</p>
-              <div class="concept-formula">Mapped from seismic + well data</div>
-              <div class="concept-range">
-                <span>Small: &lt; 1,000 ac</span>
-                <span>Medium: 1K–50K ac</span>
-                <span>Giant: &gt; 100K ac</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="concept-card">
-            <div class="concept-icon">📐</div>
-            <div class="concept-body">
-              <div class="concept-name">Net Pay Thickness (h)</div>
-              <span class="concept-badge yellow">Metres</span>
-              <p class="concept-desc">The vertical thickness of reservoir rock that actually contains producible hydrocarbons — excluding tight or water-bearing zones. Measured from well logs (gamma ray, resistivity) and core analysis.</p>
-              <div class="concept-formula">h = Gross thickness × net-to-gross ratio</div>
-              <div class="concept-range">
-                <span>Thin: &lt; 10m</span>
-                <span>Moderate: 10–100m</span>
-                <span>Thick: &gt; 100m</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="concept-card">
-            <div class="concept-icon">💧</div>
-            <div class="concept-body">
-              <div class="concept-name">Oil Saturation (Sₒ)</div>
-              <span class="concept-badge green">Fraction · 0 to 1</span>
-              <p class="concept-desc">The fraction of available pore space filled with oil. Since pores also contain water and sometimes gas, oil saturation is always less than 1. Higher values mean more oil per unit of rock.</p>
-              <div class="concept-formula">Sₒ + S_w + S_g = 1</div>
-              <div class="concept-range">
-                <span>Low: &lt; 0.4</span>
-                <span>Good: 0.5–0.7</span>
-                <span>Excellent: &gt; 0.7</span>
-              </div>
-            </div>
-          </div>
+ 
+        <!-- TABS -->
+        <div class="concept-tabs">
+          <button class="tab active" onclick="showConcept(0)">
+            <span class="tab-icon">🪨</span> POROSITY
+          </button>
+          <button class="tab" onclick="showConcept(1)">
+            <span class="tab-icon">📏</span> AREA
+          </button>
+          <button class="tab" onclick="showConcept(2)">
+            <span class="tab-icon">📐</span> THICKNESS
+          </button>
+          <button class="tab" onclick="showConcept(3)">
+            <span class="tab-icon">💧</span> OIL SATURATION
+          </button>
         </div>
-
+ 
+        <!-- CONTENT -->
+        <div class="concept-display">
+ 
+          <!-- POROSITY -->
+          <div class="concept-item active">
+            <div class="concept-container">
+              <div class="concept-card">
+                <div class="concept-card-inner">
+                  <div class="concept-icon-3d">🪨</div>
+                  <div class="concept-info">
+                    <div class="concept-name">POROSITY (ϕ)</div>
+                    <span class="concept-badge cyan">Dimensionless</span>
+                    <p class="concept-desc">
+                      The fraction of rock volume made up of pore spaces — voids between grains where fluids (oil, gas, water) can be stored. Sandstone typically has 15–35% porosity. Shale is much lower at 1–5%.
+                    </p>
+                    <div class="concept-formula">ϕ = V_pore / V_total</div>
+                    <div class="concept-range">
+                      <span>Shale: 1–5%</span>
+                      <span>Limestone: 5–20%</span>
+                      <span>Sandstone: 15–35%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+ 
+              <div class="concept-visual">
+                <div class="visual-icon-3d">🪨</div>
+                <div class="visual-title">POROSITY (ϕ)</div>
+                <div class="visual-sub">TYPICAL IMPACT</div>
+                <div class="bar-track visual-bar">
+                  <div class="bar-fill cyan" style="width:65%"></div>
+                </div>
+                <div class="visual-value">65%</div>
+              </div>
+            </div>
+          </div>
+ 
+          <!-- AREA -->
+          <div class="concept-item">
+            <div class="concept-container">
+              <div class="concept-card">
+                <div class="concept-card-inner">
+                  <div class="concept-icon-3d">📏</div>
+                  <div class="concept-info">
+                    <div class="concept-name">AREA (A)</div>
+                    <span class="concept-badge blue">m² / Acres</span>
+                    <p class="concept-desc">
+                      The lateral extent of the reservoir as seen from above. Determined through seismic surveys and well data. Larger area means more rock volume, directly scaling OOIP proportionally.
+                    </p>
+                    <div class="concept-formula">Seismic + well data</div>
+                    <div class="concept-range">
+                      <span>Small field: &lt;1 km²</span>
+                      <span>Giant field: &gt;100 km²</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+ 
+              <div class="concept-visual">
+                <div class="visual-icon-3d">📏</div>
+                <div class="visual-title">AREA (A)</div>
+                <div class="visual-sub">TYPICAL IMPACT</div>
+                <div class="bar-track visual-bar">
+                  <div class="bar-fill blue" style="width:50%"></div>
+                </div>
+                <div class="visual-value">50%</div>
+              </div>
+            </div>
+          </div>
+ 
+          <!-- THICKNESS -->
+          <div class="concept-item">
+            <div class="concept-container">
+              <div class="concept-card">
+                <div class="concept-card-inner">
+                  <div class="concept-icon-3d">📐</div>
+                  <div class="concept-info">
+                    <div class="concept-name">NET PAY THICKNESS (h)</div>
+                    <span class="concept-badge yellow">Metres</span>
+                    <p class="concept-desc">
+                      The vertical thickness of oil-bearing rock that meets minimum porosity and saturation cutoffs. Net pay excludes tight, non-productive layers within the gross reservoir interval.
+                    </p>
+                    <div class="concept-formula">h = net pay</div>
+                    <div class="concept-range">
+                      <span>Thin: &lt;10 m</span>
+                      <span>Moderate: 10–50 m</span>
+                      <span>Thick: &gt;50 m</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+ 
+              <div class="concept-visual">
+                <div class="visual-icon-3d">📐</div>
+                <div class="visual-title">THICKNESS (h)</div>
+                <div class="visual-sub">TYPICAL IMPACT</div>
+                <div class="bar-track visual-bar">
+                  <div class="bar-fill yellow" style="width:40%"></div>
+                </div>
+                <div class="visual-value">40%</div>
+              </div>
+            </div>
+          </div>
+ 
+          <!-- SATURATION -->
+          <div class="concept-item">
+            <div class="concept-container">
+              <div class="concept-card">
+                <div class="concept-card-inner">
+                  <div class="concept-icon-3d">💧</div>
+                  <div class="concept-info">
+                    <div class="concept-name">OIL SATURATION (Sₒ)</div>
+                    <span class="concept-badge green">Dimensionless</span>
+                    <p class="concept-desc">
+                      The proportion of pore space filled with oil. The remaining pore space contains water (Sw) and/or gas (Sg). All saturations must sum to 1, meaning higher oil saturation directly means more recoverable oil.
+                    </p>
+                    <div class="concept-formula">Sₒ + S_w + S_g = 1</div>
+                    <div class="concept-range">
+                      <span>Low: &lt;0.4</span>
+                      <span>Good: 0.5–0.7</span>
+                      <span>Excellent: &gt;0.7</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+ 
+              <div class="concept-visual">
+                <div class="visual-icon-3d">💧</div>
+                <div class="visual-title">SATURATION (Sₒ)</div>
+                <div class="visual-sub">TYPICAL IMPACT</div>
+                <div class="bar-track visual-bar">
+                  <div class="bar-fill green" style="width:70%"></div>
+                </div>
+                <div class="visual-value">70%</div>
+              </div>
+            </div>
+          </div>
+ 
+        </div>
+ 
+        <!-- FORMULA BANNER -->
         <div class="formula-banner">
-          <div class="formula-title">VOLUMETRIC METHOD — ORIGINAL OIL IN PLACE</div>
           <div class="formula-eq">OOIP &nbsp;=&nbsp; ϕ &nbsp;×&nbsp; A &nbsp;×&nbsp; h &nbsp;×&nbsp; Sₒ</div>
-          <div class="formula-sub">Porosity × Area × Net Pay Thickness × Oil Saturation</div>
+          <div class="formula-sub">Original Oil In Place = Porosity × Area × Net Pay Thickness × Oil Saturation</div>
         </div>
-
-        <div class="btn-row">
-          <button class="btn-primary" onclick="show('calc')">Try the Calculator 🧮</button>
-          <button class="btn-back" onclick="show('home')">⬅ Back to Home</button>
+ 
+        <!-- BOTTOM BUTTONS -->
+        <div class="concept-actions">
+          <button class="btn-concept-outline" onclick="show('home')">← BACK TO HOME</button>
+          <button class="btn-concept-outline" onclick="show('calc')">TRY IT IN THE CALCULATOR →</button>
         </div>
+ 
       </div>
     </div>
-
   </main>
 
   <script src="{{ url_for('static', filename='js/main.js') }}"></script>

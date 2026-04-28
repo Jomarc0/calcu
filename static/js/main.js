@@ -1,4 +1,4 @@
-// ── Sidebar ──────────────────────────────────────────────────────────────────
+//  Sidebar 
 function openSidebar() {
   document.getElementById('sidebar').classList.add('active');
   document.getElementById('overlay').classList.add('active');
@@ -11,7 +11,7 @@ function closeSidebar() {
   document.body.style.overflow = '';
 }
 
-// ── Navigation ───────────────────────────────────────────────────────────────
+// Navigation
 function show(id) {
   // hide all sections
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -26,7 +26,7 @@ function show(id) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ── Live bar update ───────────────────────────────────────────────────────────
+// Live bar update 
 function updateBars() {
   const p = parseFloat(document.getElementById('porosity').value)   || 0;
   const s = parseFloat(document.getElementById('saturation').value) || 0;
@@ -47,7 +47,7 @@ document.querySelectorAll('#porosity,#saturation').forEach(el => {
   el.addEventListener('input', updateBars);
 });
 
-// ── Calculate ─────────────────────────────────────────────────────────────────
+// Calculate 
 async function calculate() {
   const p  = document.getElementById('porosity').value;
   const a  = document.getElementById('area').value;
@@ -99,12 +99,12 @@ async function calculate() {
     document.getElementById('metrics').style.display = 'grid';
 
   } catch (err) {
-    showError('❌  Network error — make sure Flask is running.');
+    showError('Network error — make sure Flask is running.');
     console.error(err);
   }
 }
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+//  Helpers 
 function hideResults() {
   ['result','classify','metrics','error'].forEach(id => {
     const el = document.getElementById(id);
@@ -126,9 +126,20 @@ function clearInputs() {
   document.getElementById('barSection').style.display = 'none';
 }
 
-// ── Enter key ─────────────────────────────────────────────────────────────────
+// Enter key 
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && document.activeElement.tagName === 'INPUT') {
     calculate();
   }
 });
+
+function showConcept(index) {
+  const items = document.querySelectorAll('.concept-item');
+  const tabs = document.querySelectorAll('.tab');
+
+  items.forEach(i => i.classList.remove('active'));
+  tabs.forEach(t => t.classList.remove('active'));
+
+  items[index].classList.add('active');
+  tabs[index].classList.add('active');
+}
