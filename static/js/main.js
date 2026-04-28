@@ -58,7 +58,7 @@ async function calculate() {
   hideResults();
 
   if (!p || !a || !h || !s) {
-    showError('⚠️  Please fill in all four fields before calculating.');
+    showError(' Please fill in all four fields before calculating.');
     return;
   }
 
@@ -77,7 +77,7 @@ async function calculate() {
     const data = await res.json();
 
     if (!res.ok) {
-      showError('⚠️  ' + (data.error || 'Calculation failed.'));
+      showError((data.error || 'Calculation failed.'));
       return;
     }
 
